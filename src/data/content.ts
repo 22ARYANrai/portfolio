@@ -512,7 +512,7 @@ export const experience: Role[] = [
       'Improved **tutor quality** and **unit economics** through **LLM evaluation**, **safety guardrails**, latency tuning and **prompt caching**.',
       'Built **onboarding placement**, a free first lesson, **coach tools** and **server-decided reminder pushes** with **control groups**.',
       '**Dicta**, an AI voice-to-text app, runs on the **backend I build for Coach**; I also shipped its **paywall**, screen fixes and **tone-quality** work.',
-      'Shipped 250+ commits across **web, backend, prompts and analytics** in my first three months.',
+      'Shipped 600+ commits across **web, backend, prompts and analytics** in my first three months.',
     ],
   },
   {
@@ -727,7 +727,7 @@ export const nowStats: { value: string; label: string; live?: boolean }[] = [
   { value: `${play.coach.rating}★`, label: 'Coach rating on Play', live: true },
   { value: play.dicta.downloads, label: 'Dicta downloads on Play', live: true },
   { value: `${play.dicta.rating}★`, label: 'Dicta rating on Play', live: true },
-  { value: '250+', label: 'commits in my first 3 months' },
+  { value: '600+', label: 'commits in my first 3 months' },
 ]
 
 export const dictaTones = ['Casual', 'Semi-formal', 'Formal', 'Hinglish', 'Hindi']

@@ -1,12 +1,13 @@
 {
  "coach": {
-  "rating": "4.3",
+  "rating": "4.7",
   "downloads": "50K+",
-  "reviews": "121"
+  "reviews": "188"
  },
  "dicta": {
-  "rating": "4.5",
-  "downloads": "1K+"
+  "rating": "3.5",
+  "downloads": "10K+",
+  "reviews": "8"
  },
- "updated": "2026-11-23"
+ "updated": "2026-12-06"
 }

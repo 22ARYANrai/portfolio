@@ -352,7 +352,7 @@ export function Hero() {
   )
 }
 
-/** Counts "50K+", "4.3★", "250+" up from 0 the first time it scrolls into view. */
+/** Counts "50K+", "4.7★", "600+" up from 0 the first time it scrolls into view. */
 function CountUp({ value }: { value: string }) {
   const m = value.match(/^([\d.]+)(.*)$/)
   const ref = useRef<HTMLSpanElement>(null)
