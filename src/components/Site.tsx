@@ -275,7 +275,7 @@ export function Hero() {
             I ship <mark className="v2-mark">0→1 AI products</mark> that move retention and revenue.
           </p>
           <p style={{ ['--d' as string]: 2 }} className="load-in mt-2 max-w-lg text-[0.9rem] leading-relaxed text-muted max-[380px]:text-[0.85rem] max-[380px]:leading-normal sm:mt-4 sm:text-base lg:mt-3">
-            Graduate Management Trainee in FDE &amp; AI Operations at <strong className="text-ink">Kuku</strong>. I build{' '}
+            FDE &amp; AI Product Builder at <strong className="text-ink">Kuku</strong>. I build{' '}
             <strong className="text-ink">Kuku AI Coach</strong>, an AI spoken-English tutor for Hindi speakers, and work on{' '}<strong className="text-ink">Dicta</strong>, which turns Hinglish speech into clear English.
           </p>
           <ul style={{ ['--d' as string]: 3 }} tabIndex={0} className="load-in hero-chips no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:mt-4 sm:flex-wrap sm:overflow-visible sm:px-0" aria-label="Highlights">
@@ -618,7 +618,7 @@ export function NowBuilding() {
     <section id="building" aria-labelledby="building-title" className="acc-coach mx-auto max-w-7xl overflow-x-clip px-5 py-14 sm:px-8 sm:py-20">
       <SectionTitle n="01" plain="Now" color="Building" id="building-title" />
       <p className="max-w-2xl text-muted">
-        Two AI products at <strong className="text-ink">Kuku</strong>, where I&rsquo;m a Graduate Management Trainee in FDE &amp; AI Operations (Aug 2026 – present, Bengaluru).
+        Two AI products at <strong className="text-ink">Kuku</strong>, where I&rsquo;m an FDE &amp; AI Product Builder (Aug 2026 – present, Bengaluru).
       </p>
 
       <Spotlight

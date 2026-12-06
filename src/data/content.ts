@@ -47,14 +47,14 @@ export const projects: Project[] = [
   {
     slug: 'kuku-ai-coach',
     title: 'Kuku AI Coach',
-    context: 'Kuku · FDE & AI Operations',
+    context: 'Kuku · FDE & AI Product Builder',
     period: 'Aug 2026 – present',
     tier: 'flagship',
     tracks: ['ai', 'product', 'analytics'],
     oneLiner: `An AI spoken-English tutor for Hindi speakers, on web and Android. ${play.coach.downloads} downloads on Google Play.`,
     problem:
       'Kuku AI Coach is an AI spoken-English tutor for Hindi speakers: conversational lessons, AI voice practice calls and a learner journey on web and Android, with a free first lesson that places each learner at the right level.',
-    role: 'Graduate Management Trainee, FDE & AI Operations. I work across the whole product: the lesson engine and prompts, voice calls, learner flows, billing, analytics and AI quality.',
+    role: 'FDE & AI Product Builder. I work across the whole product: the lesson engine and prompts, voice calls, learner flows, billing, analytics and AI quality.',
     approach: [
       'Built the conversational lesson engine and prompt workflows on the Anthropic Claude API, where code decides what each turn of a lesson is for and the model writes the words.',
       'Built onboarding placement: a short assessment, scored on the server, that starts each learner at Beginner, Intermediate or Advanced.',
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     slug: 'dicta',
     title: 'Dicta',
-    context: 'Kuku · FDE & AI Operations',
+    context: 'Kuku · FDE & AI Product Builder',
     period: 'Nov 2026 – present',
     tier: 'flagship',
     tracks: ['ai', 'product'],
@@ -500,7 +500,7 @@ export const lensOrder: Record<Track, string[]> = {
 export const experience: Role[] = [
   {
     org: 'Kuku',
-    title: 'Graduate Management Trainee, FDE & AI Operations',
+    title: 'FDE & AI Product Builder',
     period: 'Aug 2026 – present',
     place: 'Bengaluru · on-site',
     tracks: ['ai', 'product', 'analytics', 'consulting'],
@@ -715,7 +715,7 @@ export const certGroupTracks: Record<Cert['group'], Track[]> = {
 
 /** Exactly 6 words: the CSS rotator timing assumes 6. */
 export const heroWords = ['AI tutors', 'voice AI', 'LLM evals', 'growth loops', 'billing flows', 'product bets']
-export const heroChips = ["BITS Pilani '26", 'FDE & AI Ops', 'LLM products', 'Growth & analytics']
+export const heroChips = ["BITS Pilani '26", 'FDE & AI Product Builder', 'LLM products', 'Growth & analytics']
 export const ringText = 'PRODUCT • DATA • AI • FDE • GROWTH • STRATEGY • '
 export const marqueeTopics = ['AI tutor', 'Voice AI', 'LLM evals', 'Guardrails', 'Billing', 'Growth', 'Analytics', 'Product', 'Strategy']
 export const marqueeStack = ['React', 'TypeScript', 'Django', 'PostgreSQL', 'Claude API', 'ElevenLabs', 'Azure Speech', 'Firebase', 'GA4', 'AppsFlyer', 'Razorpay', 'Play Billing']
