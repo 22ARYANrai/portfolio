@@ -582,9 +582,17 @@ dialog.case[open] {
   .how-dot { animation: none; display: none; }
 }
 
-/* Very short phones (e.g. iPhone SE): drop the hero chips so the scroll cue still fits on the first screen */
-@media (max-width: 1023px) and (max-height: 680px) {
+/* Short screens: tighten the hero's vertical rhythm (no font changes) so the full job title,
+   the "I ship" line and the scroll cue all stay on the first screen */
+@media (max-height: 720px) {
+  #top { padding-top: 4.25rem; }
+  #top h1 { margin-top: 0.25rem; }
+  #top .load-in:not(.load-pop) { margin-top: 0.5rem; }
+}
+/* Short phones: the chips row gives way, and the photo may shrink a little further */
+@media (max-width: 1023px) and (max-height: 720px) {
   .hero-chips { display: none; }
+  #top { grid-template-rows: minmax(4.5rem, 1fr) auto auto; }
 }
 
 /* Every card lights its border in the section accent on hover */
