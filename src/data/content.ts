@@ -110,6 +110,35 @@ export const projects: Project[] = [
     source: 'Dicta product behaviour and Aryan’s own contributions.',
   },
   {
+    slug: 'reellens',
+    title: 'ReelLens',
+    context: 'Side project · Open source',
+    period: '2026',
+    tier: 'flagship',
+    tracks: ['ai', 'product'],
+    oneLiner: 'Drop in any video or audio file, get subtitles, tags against your own criteria and a quality review. Runs free and offline on your own computer.',
+    problem:
+      'Content teams spend hours on manual, repetitive work for every video: writing subtitles, tagging it against a criteria sheet and reviewing it for issues. It is slow and every reviewer does it a little differently. I ran into this problem myself and got curious whether AI could do it much faster and more accurately.',
+    role: 'I built it end to end out of interest: the desktop app, the local AI pipeline and the tests. My teammate and I use it in our work at Kuku, and I open-sourced it on GitHub so anyone can use it as it is or customise it easily.',
+    approach: [
+      'Subtitles with word timings (SRT, VTT, TXT, JSON) for Indian languages and Hinglish, with an optional English track.',
+      'Tags against your own criteria sheet: every value comes from your dropdown list, with a confidence score and a timestamp as evidence.',
+      'A quality review: timestamped issues with a severity and a fix, a score, what to cut, and notes written in your team’s style.',
+      'Runs on your own computer with faster-whisper and a local vision model through Ollama: free, private, and offline once the models are downloaded.',
+      'Optional cloud AI (OpenAI, Claude or Gemini) with your own key, a cost estimate before each run, and keys kept in the OS keychain.',
+      'Measured checks (dead air, end card, aspect ratio, loudness) are exact whichever AI you choose.',
+      'Desktop installers for Windows and macOS; tested across 40+ video and audio formats.',
+      'Customisable: bring your own criteria sheet, or change the code, which is open source.',
+    ],
+    tools: ['Python', 'FFmpeg', 'faster-whisper', 'Ollama', 'React', 'TypeScript', 'Claude API', 'OpenAI', 'Gemini'],
+    outcomes: [
+      { label: 'Used by my teammate and me in our work at Kuku', kind: 'shipped' },
+      { label: 'Open source on GitHub, with Windows and macOS installers', kind: 'shipped' },
+    ],
+    links: [{ label: 'Download on GitHub', href: 'https://github.com/22ARYANrai/reellens-releases' }],
+    source: 'ReelLens README and Aryan’s own build.',
+  },
+  {
     slug: 'hinge',
     title: 'Hinge: from chat to a confirmed date',
     context: 'Product case study · NextLeap PM Fellowship',
@@ -490,7 +519,7 @@ export const lensOrder: Record<Track, string[]> = {
   product: ['kuku-ai-coach', 'hinge', 'lovable', 'replit', 'coinswitch', 'campus-calories', 'swiggy', 'dicta', 'linkedin-creators', 'rigi-tv'],
   analytics: ['coinswitch', 'replit', 'kuku-ai-coach', 'hinge', 'swiggy', 'revx', 'wilp-diffusion', 'torrent-valuation', 'iot-dashboard', 'igcar-water-hammer', 'solar-distillation'],
   consulting: ['revx', 'swiggy', 'gnani', 'rigi-tv', 'torrent-valuation', 'coinswitch'],
-  ai: ['kuku-ai-coach', 'dicta', 'ai-support-bot', 'gnani', 'wilp-diffusion', 'lovable', 'iot-dashboard'],
+  ai: ['kuku-ai-coach', 'dicta', 'reellens', 'ai-support-bot', 'gnani', 'wilp-diffusion', 'lovable', 'iot-dashboard'],
 }
 
 /* ------------------------------------------------------------------ */

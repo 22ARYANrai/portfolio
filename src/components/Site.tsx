@@ -433,6 +433,38 @@ export function Bands() {
 /* ---------- 01 Now building ---------- */
 
 /** Real Play Store screenshots, fanned; cycles every 3.2 s (paused for reduced motion). */
+const REELLENS = 'https://github.com/22ARYANrai/reellens-releases'
+
+function ReelLensCard() {
+  const outs = [
+    ['Subtitles', 'SRT · VTT · TXT · JSON, word timings'],
+    ['Tags', 'From your criteria sheet, with confidence + timestamp'],
+    ['Quality review', 'Timestamped issues, severity, fix, score'],
+  ]
+  return (
+    <figure className="mx-auto w-full max-w-[26rem]">
+      <div className="relative rounded-3xl border border-line bg-card p-6 shadow-[0_0_60px_-30px_var(--acc)]">
+        <div className="flex items-center gap-3">
+          <img src={asset('assets/work/reellens/icon.png')} alt="" className="size-12 rounded-xl" />
+          <div>
+            <p className="display text-xl">ReelLens</p>
+            <p className="num text-[0.68rem] tracking-[0.12em] text-muted uppercase">video / audio in →</p>
+          </div>
+        </div>
+        <ul className="mt-5 space-y-3">
+          {outs.map(([t, s]) => (
+            <li key={t} className="rounded-2xl border border-line bg-paper-2 p-4">
+              <p className="font-bold text-acc">{t}</p>
+              <p className="text-sm text-muted">{s}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="num mt-4 text-[0.68rem] tracking-[0.12em] text-muted uppercase">Local · free · offline · open source</p>
+      </div>
+    </figure>
+  )
+}
+
 function ScreenFan({ slug, name, play }: { slug: string; name: string; play: string }) {
   const a = workAssets[slug]
   const n = a.slides.length
@@ -618,7 +650,8 @@ export function NowBuilding() {
     <section id="building" aria-labelledby="building-title" className="acc-coach mx-auto max-w-7xl overflow-x-clip px-5 py-14 sm:px-8 sm:py-20">
       <SectionTitle n="01" plain="Now" color="Building" id="building-title" />
       <p className="max-w-2xl text-muted">
-        Two AI products at <strong className="text-ink">Kuku</strong>, where I&rsquo;m a Forward Deployed Engineer (FDE) &amp; AI Product Builder (Aug 2026 – present, Bengaluru).
+        Two AI products at <strong className="text-ink">Kuku</strong>, where I&rsquo;m a Forward Deployed Engineer (FDE) &amp; AI Product Builder (Aug 2026 – present, Bengaluru), plus an
+        open-source tool I built for my own work.
       </p>
 
       <Spotlight
@@ -753,6 +786,38 @@ export function NowBuilding() {
             )
           })}
         </ol>
+      </div>
+
+      <div className="acc-lime mt-28">
+        <Spotlight
+          eyebrow="Side project · Open source"
+          period="2026 · Windows + macOS"
+          name="ReelLens"
+          headline={
+            <>
+              Hours of manual video review, done by AI in <span className="serif-i text-acc">minutes</span>.
+            </>
+          }
+          chips={['Subtitles', 'Tagging', 'Quality review', 'Runs offline', 'Open source']}
+          cta={
+            <>
+              <Pill href={REELLENS} solid external>
+                <Icon name="github" className="size-4" /> Get it on GitHub
+              </Pill>
+              {caseLink('reellens', 'Case study')}
+            </>
+          }
+          mock={<ReelLensCard />}
+        >
+          <p className="mt-5 leading-relaxed text-muted">
+            Drop in any video or audio file and get back subtitles (Indian languages and Hinglish included), tags against your own criteria sheet, and a timestamped quality review with
+            fixes. It runs on your own computer, so it&rsquo;s free, private and works offline.
+          </p>
+          <p className="mt-4 leading-relaxed text-muted">
+            I ran into this problem myself and built ReelLens out of curiosity: could AI do manual, repetitive work much faster and more accurately? My teammate and I{' '}
+            <strong className="text-ink">use it in our work at Kuku</strong>, and it&rsquo;s <strong className="text-ink">open source</strong>, so anyone can use it as it is or customise it easily.
+          </p>
+        </Spotlight>
       </div>
     </section>
   )
