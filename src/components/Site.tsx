@@ -629,17 +629,56 @@ function Orbit({ active, onPick }: { active: number; onPick: (i: number) => void
   )
 }
 
+function BuiltCardBody({ b, i, on }: { b: (typeof built)[number]; i: number; on: boolean }) {
+  return (
+    <>
+      <div className="flex items-start gap-4">
+        <span className={`grid size-11 shrink-0 place-items-center rounded-xl bg-paper-2 text-acc ${on ? 'lg:bg-acc lg:text-on-accent' : ''}`}>
+          <Icon name={b.icon as IconName} className="size-5" />
+        </span>
+        <div>
+          <p className="num text-[0.68rem] tracking-[0.14em] text-acc uppercase">
+            {pad(i + 1)} / {pad(built.length)} · {b.app} · {b.tag}
+          </p>
+          <h4 className="display mt-1 text-2xl sm:text-3xl">{b.title}</h4>
+        </div>
+      </div>
+      <p className="serif-i mt-3 text-muted">{b.sub}</p>
+      <ul className="mt-4 space-y-2.5">
+        {b.points.map(([t, sub]) => (
+          <li key={t} className="grid grid-cols-[1.25rem_1fr]">
+            <span className="mt-2.5 h-0.5 w-2.5 bg-acc" aria-hidden="true" />
+            <span>
+              <span className="font-bold">{t}</span>
+              {sub && <span className="block text-sm text-muted">{sub}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tools">
+        {b.tools.map((t) => (
+          <li key={t}>
+            <Chip mono>{t}</Chip>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
+
 export function NowBuilding() {
   const [active, setActive] = useState(0)
-  const refs = useRef<(HTMLElement | null)[]>([])
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    refs.current.forEach((r) => r && io.observe(r))
-    return () => io.disconnect()
-  }, [])
+  const n = built.length
+  // The old top card flies out and tucks in at the back of the deck; the next one rises from below.
+  const [out, setOut] = useState<number | null>(null)
+  const go = (i: number) => {
+    const next = (i + n) % n
+    if (next === active) return
+    setOut(active)
+    setActive(next)
+    setTimeout(() => setOut(null), 700)
+  }
+  const firstDicta = built.findIndex((x) => x.app === 'Dicta')
   const caseLink = (slug: string, label: string) => (
     <Pill href={`#/work/${slug}`} onClick={(e) => (e.preventDefault(), openCase(slug))}>
       {label}
@@ -697,7 +736,15 @@ export function NowBuilding() {
           chips={['Floating bubble', '5 tones', 'Copy & paste', 'Privacy-first']}
           cta={
             <>
-              <Pill href="#built-dicta" solid>
+              <Pill
+                href="#built-dicta"
+                solid
+                onClick={(e) => {
+                  e.preventDefault()
+                  go(firstDicta)
+                  requestAnimationFrame(() => document.getElementById('built-dicta')?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'start' }))
+                }}
+              >
                 What I shipped <Icon name="arrow" className="size-4 rotate-90" />
               </Pill>
               {caseLink('dicta', 'Case study')}
@@ -731,61 +778,52 @@ export function NowBuilding() {
       <h3 id="built" className="kicker eyebrow mt-24 !text-acc">
         What I built
       </h3>
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+      {/* One card at a time so the section stays one screen tall. Desktop: a stacked deck; every card shares one grid cell, so the deck is as tall as the tallest card and the arrows never move. Mobile: swipe row. */}
+      <p className="num mt-2 text-[0.7rem] tracking-[0.12em] text-muted uppercase">
+        <span className="lg:hidden">Swipe through all {n}</span>
+        <span className="hidden lg:inline">Click an icon on the orbit, or use the arrows</span>
+      </p>
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
         <div className="hidden lg:block">
-          <div className="sticky top-32">
-            <Orbit active={active} onPick={(i) => refs.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'center' })} />
+          <Orbit active={active} onPick={go} />
+        </div>
+        <div>
+          <div className="relative lg:mr-8 lg:mb-8">
+            {/* Deck: two cards peek out behind the current one, so it reads as a stack */}
+            <div aria-hidden="true" className="absolute inset-0 hidden origin-bottom-left translate-x-6 translate-y-6 rotate-[4deg] rounded-3xl border border-line bg-card lg:block" />
+            <div aria-hidden="true" className="absolute inset-0 hidden origin-bottom-left translate-x-3 translate-y-3 rotate-2 rounded-3xl border border-line bg-card lg:block" />
+            {out !== null && (
+              <div key={`${out}-${active}`} aria-hidden="true" className={`deck-out absolute inset-0 hidden rounded-3xl border border-line bg-card p-7 lg:block ${built[out].app === 'Dicta' ? 'acc-dicta' : ''}`}>
+                <BuiltCardBody b={built[out]} i={out} on={false} />
+              </div>
+            )}
+            <ol className="relative z-10 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:overflow-visible lg:p-0">
+              {built.map((b, i) => {
+                const on = i === active
+                return (
+                  <li
+                    key={b.title}
+                    id={i === firstDicta ? 'built-dicta' : undefined}
+                    className={`${on ? 'deck-in' : 'lg:invisible'} lg:[grid-area:1/1] ${b.app === 'Dicta' ? 'acc-dicta' : ''} w-[85%] shrink-0 snap-start rounded-3xl border bg-card p-6 sm:w-[24rem] sm:p-7 lg:w-auto ${on ? 'lg:border-acc lg:shadow-[0_0_60px_-30px_var(--acc)]' : ''} border-line`}
+                  >
+                    <BuiltCardBody b={b} i={i} on={on} />
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+          <div className="mt-14 hidden items-center gap-4 lg:flex">
+            <button type="button" onClick={() => go(active - 1)} aria-label="Previous" className="grid size-12 place-items-center rounded-full border border-line hover:border-acc hover:text-acc">
+              <Icon name="left" className="size-5" />
+            </button>
+            <button type="button" onClick={() => go(active + 1)} aria-label="Next" className="grid size-12 place-items-center rounded-full border border-line hover:border-acc hover:text-acc">
+              <Icon name="right" className="size-5" />
+            </button>
+            <p className="num text-sm text-muted" aria-live="polite">
+              {pad(active + 1)} / {pad(n)} · {n - 1} more in the deck
+            </p>
           </div>
         </div>
-        <ol className="space-y-6">
-          {built.map((b, i) => {
-            const on = i === active
-            const firstDicta = b.app === 'Dicta' && built.findIndex((x) => x.app === 'Dicta') === i
-            return (
-              <li
-                key={b.title}
-                id={firstDicta ? 'built-dicta' : undefined}
-                ref={(el) => {
-                  refs.current[i] = el
-                }}
-                data-i={i}
-                style={{ ['--r' as string]: i % 2 ? '4deg' : '-4deg' }}
-                className={`built-card ${b.app === 'Dicta' ? 'acc-dicta' : ''} rounded-3xl border bg-card p-6 transition-[border-color,box-shadow] duration-300 sm:p-7 ${on ? 'border-acc shadow-[0_0_60px_-30px_var(--acc)]' : 'border-line'}`}
-              >
-                <div className="flex items-start gap-4">
-                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${on ? 'bg-acc text-on-accent' : 'bg-paper-2 text-acc'}`}>
-                    <Icon name={b.icon as IconName} className="size-5" />
-                  </span>
-                  <div>
-                    <p className="num text-[0.68rem] tracking-[0.14em] text-acc uppercase">
-                      {pad(i + 1)} / {pad(built.length)} · {b.app} · {b.tag}
-                    </p>
-                    <h4 className="display mt-1 text-2xl sm:text-3xl">{b.title}</h4>
-                  </div>
-                </div>
-                <p className="serif-i mt-3 text-muted">{b.sub}</p>
-                <ul className="mt-4 space-y-2.5">
-                  {b.points.map(([t, s]) => (
-                    <li key={t} className="grid grid-cols-[1.25rem_1fr]">
-                      <span className="mt-2.5 h-0.5 w-2.5 bg-acc" aria-hidden="true" />
-                      <span>
-                        <span className="font-bold">{t}</span>
-                        {s && <span className="block text-sm text-muted">{s}</span>}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tools">
-                  {b.tools.map((t) => (
-                    <li key={t}>
-                      <Chip mono>{t}</Chip>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            )
-          })}
-        </ol>
       </div>
 
       <div className="acc-lime mt-28">
@@ -1317,7 +1355,7 @@ export function Credentials() {
       <SectionTitle n="04" plain="Education &" color="Certificates" id="cred-title" />
       <div className="grid gap-4 md:grid-cols-2">
         {education.map((e) => (
-          <div key={e.school} className="edu-card reveal rounded-3xl border border-line bg-card p-6">
+          <div key={e.school + e.degree} className="edu-card reveal rounded-3xl border border-line bg-card p-6">
             <p className="num text-xs tracking-[0.14em] text-acc uppercase">{e.period}</p>
             <h3 className="display mt-3 flex items-center gap-3 text-xl leading-snug">
               <Logo name={e.school} className="size-10 text-sm" />

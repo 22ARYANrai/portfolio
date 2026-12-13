@@ -510,12 +510,26 @@ dialog.case[open] {
 @keyframes orbitBreathe {
   50% { box-shadow: inset 0 0 90px -32px var(--acc); }
 }
+/* "What I built" deck: top card swings out to the left (over the orbit, where there is room), then slides in behind the stack */
+.deck-out { animation: deckOut 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+@keyframes deckOut {
+  0% { transform: none; z-index: 30; }
+  45% { transform: translateX(-60%) rotate(-8deg); z-index: 30; }
+  55% { transform: translateX(-60%) rotate(-8deg); z-index: 0; }
+  100% { transform: translate(1.5rem, 1.5rem) rotate(4deg); z-index: 0; }
+}
+@media (min-width: 64rem) {
+  .deck-in { animation: deckIn 0.5s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+}
+@keyframes deckIn {
+  from { transform: translate(0.75rem, 0.75rem) rotate(2deg); }
+}
 @keyframes orbitPop {
   from { opacity: 0; transform: scale(0.85); filter: blur(6px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .side-menu[open], .side-menu[open] li,
-  .orbit-spin, .orbit-spin .orbit-icon, .orbit-fast, .orbit-dash, .orbit-sweep, .orbit-glow, .orbit-title {
+  .orbit-spin, .orbit-spin .orbit-icon, .deck-out, .deck-in, .orbit-fast, .orbit-dash, .orbit-sweep, .orbit-glow, .orbit-title {
     animation: none;
   }
 }

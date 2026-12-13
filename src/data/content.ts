@@ -707,6 +707,7 @@ export const certs: Cert[] = [
   { title: 'Getting Started with Microsoft Excel', issuer: 'Coursera Project Network', date: 'Jul 2025', group: 'Data & Analytics', verify: cv('LQM2JFBZQAI4'), fileKey: 'coursera-excel' },
   { title: 'Business Analyst Course', issuer: 'Analyst Club', date: 'Apr 2026', group: 'Data & Analytics', fileKey: 'analyst-club-business-analyst' },
 
+  { title: 'McKinsey.org Forward Program', issuer: 'McKinsey.org', date: 'Dec 2026', group: 'Consulting & Finance', verify: 'https://www.credly.com/badges/ee32a4ba-0ca6-47be-9c38-8e003cb53462', fileKey: 'mckinsey-forward' },
   { title: 'Digital Transformation Job Simulation', issuer: 'BCG · Forage', date: 'Jul 2026', group: 'Consulting & Finance', fileKey: 'forage-bcg' },
   { title: 'Advisors & Consulting Services Job Simulation', issuer: 'Mastercard · Forage', date: 'Jul 2026', group: 'Consulting & Finance', fileKey: 'forage-mastercard' },
   { title: 'Management Consulting Leadership Program', issuer: 'Skilled Sapiens', date: 'Oct 2024', group: 'Consulting & Finance', fileKey: 'skilled-sapiens-mclp' },

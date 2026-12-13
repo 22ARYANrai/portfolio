@@ -886,6 +886,10 @@
     "udemy-digital-wellness": {
       "pdf": "assets/certs/udemy-digital-wellness.pdf",
       "kb": 146
+    },
+    "mckinsey-forward": {
+      "pdf": "assets/certs/mckinsey-forward.pdf",
+      "kb": 106
     }
   }
 }

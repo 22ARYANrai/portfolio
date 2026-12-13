@@ -207,6 +207,7 @@ def certs():
         "coursera-sql": CE / "Coursera sql.pdf",
         "coursera-business-analysis": CE / "Business Analysis and Process Management.pdf",
         "coursera-excel": CE / "excel.pdf",
+        "mckinsey-forward": CE / "McKinsey.org Forward Program.pdf",
         "forage-bcg": CE / "forage/BCG - Digital Transformation.pdf",
         "forage-mastercard": CE / "forage/Mastercard Advisors & Consulting Services Job Simulation on Forage - March 2025.pdf",
         "forage-deloitte": CE / "forage/Deloitte Australia Data Analytics job simulation,.pdf",
