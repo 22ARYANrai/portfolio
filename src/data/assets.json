@@ -748,6 +748,26 @@
       ],
       "thumb": "assets/work/dicta/screen-01.webp",
       "icon": "assets/work/dicta/icon.webp"
+    },
+    "adpulse": {
+      "slides": [
+        {
+          "src": "assets/work/adpulse/slide-01.webp",
+          "w": 1280,
+          "h": 900
+        },
+        {
+          "src": "assets/work/adpulse/slide-02.webp",
+          "w": 1280,
+          "h": 900
+        },
+        {
+          "src": "assets/work/adpulse/slide-03.webp",
+          "w": 1280,
+          "h": 900
+        }
+      ],
+      "thumb": "assets/work/adpulse/thumb.webp"
     }
   },
   "certs": {

@@ -139,6 +139,39 @@ export const projects: Project[] = [
     source: 'ReelLens README and Aryan’s own build.',
   },
   {
+    slug: 'adpulse',
+    title: 'AdPulse: Meta Ads dashboard',
+    context: 'Personal build · Open source',
+    period: 'Dec 2026',
+    tier: 'case',
+    tracks: ['analytics', 'product'],
+    oneLiner: 'A Meta Ads dashboard and scrolling data story for subscription apps, from spend to purchases, where every number explains how it was calculated.',
+    problem:
+      'A growth team asks the same questions every morning: what did we spend, what did it buy, which ads are working and where is delivery going? Dashboards often get these quietly wrong by averaging rates, showing missing data as zero or counting the same person’s reach twice.',
+    role: 'Personal project: metric definitions, dashboard and story design, build, tests and documentation.',
+    approach: [
+      'Mapped the funnel to revenue: spend, impressions, link clicks, installs, trials and purchases, with cost per trial, cost per purchase and ROAS.',
+      'Computed every rate from totals instead of averaging rows, and kept "not reported" as n/a instead of 0.',
+      'Used Meta’s de-duplicated reach for a single selection, and labelled summed reach clearly when several campaigns are selected.',
+      'Combined the same creative across campaigns so ads compare fairly, then labelled them with rules whose thresholds can be edited.',
+      'Offered three lenses (performance, engagement, delivery), each as a filterable dashboard and as a scrolling story built from the same numbers.',
+      'Put the data behind an adapter in the Meta Ads API’s shape, so the demo generator can be swapped for a real backend.',
+    ],
+    tools: ['JavaScript', 'D3.js', 'Meta Ads metrics', 'Funnel analysis', 'Playwright', 'GitHub Actions'],
+    outcomes: [
+      { value: '44', label: 'metrics, each with its own definition and a Meta or Calculated tag', kind: 'shipped' },
+      { value: '52', label: 'automated tests across formulas, page logic and a real browser', kind: 'shipped' },
+      { label: 'Live demo and open-source code (MIT) on GitHub', kind: 'shipped' },
+    ],
+    links: [
+      { label: 'Live demo', href: 'https://22aryanrai.github.io/adpulse/' },
+      { label: 'Code on GitHub', href: 'https://github.com/22ARYANrai/adpulse' },
+    ],
+    evidenceKey: 'adpulse',
+    evidenceNote: 'Demo data for a fictional app called Notely. No real company data is included.',
+    source: 'AdPulse README and repository.',
+  },
+  {
     slug: 'hinge',
     title: 'Hinge: from chat to a confirmed date',
     context: 'Product case study · NextLeap PM Fellowship',
@@ -516,8 +549,8 @@ export const projects: Project[] = [
 
 /** Order of projects per lens. Anything not listed falls back to default order and is dimmed. */
 export const lensOrder: Record<Track, string[]> = {
-  product: ['kuku-ai-coach', 'hinge', 'lovable', 'replit', 'coinswitch', 'campus-calories', 'swiggy', 'dicta', 'linkedin-creators', 'rigi-tv'],
-  analytics: ['coinswitch', 'replit', 'kuku-ai-coach', 'hinge', 'swiggy', 'revx', 'wilp-diffusion', 'torrent-valuation', 'iot-dashboard', 'igcar-water-hammer', 'solar-distillation'],
+  product: ['kuku-ai-coach', 'hinge', 'lovable', 'replit', 'coinswitch', 'campus-calories', 'swiggy', 'adpulse', 'dicta', 'linkedin-creators', 'rigi-tv'],
+  analytics: ['adpulse', 'coinswitch', 'replit', 'kuku-ai-coach', 'hinge', 'swiggy', 'revx', 'wilp-diffusion', 'torrent-valuation', 'iot-dashboard', 'igcar-water-hammer', 'solar-distillation'],
   consulting: ['revx', 'swiggy', 'gnani', 'rigi-tv', 'torrent-valuation', 'coinswitch'],
   ai: ['kuku-ai-coach', 'dicta', 'reellens', 'ai-support-bot', 'gnani', 'wilp-diffusion', 'lovable', 'iot-dashboard'],
 }

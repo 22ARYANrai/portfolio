@@ -270,6 +270,22 @@ def app_screens():
     return out
 
 
+def adpulse():
+    """README screenshots from the AdPulse repo (demo data only)."""
+    d = OUT / "work" / "adpulse"
+    d.mkdir(parents=True, exist_ok=True)
+    slides = []
+    for i, name in enumerate(("dashboard", "story", "dark"), 1):
+        img = Image.open(DL / "adpulse/adpulse/docs/img" / f"{name}.png").convert("RGB")
+        save_webp(img, d / f"slide-{i:02}.webp")
+        slides.append({"src": f"assets/work/adpulse/slide-{i:02}.webp", "w": img.width, "h": img.height})
+        if i == 1:
+            t = img.copy()
+            t.thumbnail((THUMB_W, THUMB_W * 2))
+            save_webp(t, d / "thumb.webp", q=75)
+    return {"slides": slides, "thumb": "assets/work/adpulse/thumb.webp"}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = {"work": {}}
@@ -295,6 +311,7 @@ def main():
     w["torrent"] = deck("torrent", RP / "Financial Valuation Modeling-Torrent_PHARMA.pdf", pages=[0], pdf_name="aryan-rai-torrent-pharma-valuation.pdf")
     solar = DL / "Final Progress Report 2.pdf"
     w["solar"] = deck("solar", solar, pages=[0, find_page(solar, "Stepped with dimples"), find_page(solar, "In conclusion")], pdf_name="solar-distillation-dsir-progress-report.pdf")
+    w["adpulse"] = adpulse()
     w.update(app_screens())
     print("certificates")
     manifest["certs"] = certs()
