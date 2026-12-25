@@ -160,7 +160,7 @@ export const projects: Project[] = [
     tools: ['JavaScript', 'D3.js', 'Meta Ads metrics', 'Funnel analysis', 'Playwright', 'GitHub Actions'],
     outcomes: [
       { value: '44', label: 'metrics, each with its own definition and a Meta or Calculated tag', kind: 'shipped' },
-      { value: '52', label: 'automated tests across formulas, page logic and a real browser', kind: 'shipped' },
+      { value: '53', label: 'automated tests across formulas, page logic and a real browser', kind: 'shipped' },
       { label: 'Live demo and open-source code (MIT) on GitHub', kind: 'shipped' },
     ],
     links: [
