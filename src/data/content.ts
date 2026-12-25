@@ -154,13 +154,15 @@ export const projects: Project[] = [
       'Computed every rate from totals instead of averaging rows, and kept "not reported" as n/a instead of 0.',
       'Used Meta’s de-duplicated reach for a single selection, and labelled summed reach clearly when several campaigns are selected.',
       'Combined the same creative across campaigns so ads compare fairly, then labelled them with rules whose thresholds can be edited.',
+      'Put the actions up front: each dashboard suggests what to scale, review or fix, and shows the rule and numbers behind each suggestion.',
+      'Made it easy to share: links reopen the same view and filters, and tables download as CSV.',
       'Offered three lenses (performance, engagement, delivery), each as a filterable dashboard and as a scrolling story built from the same numbers.',
       'Put the data behind an adapter in the Meta Ads API’s shape, so the demo generator can be swapped for a real backend.',
     ],
     tools: ['JavaScript', 'D3.js', 'Meta Ads metrics', 'Funnel analysis', 'Playwright', 'GitHub Actions'],
     outcomes: [
       { value: '44', label: 'metrics, each with its own definition and a Meta or Calculated tag', kind: 'shipped' },
-      { value: '53', label: 'automated tests across formulas, page logic and a real browser', kind: 'shipped' },
+      { value: '60+', label: 'automated tests across formulas, page logic, a real browser and accessibility checks', kind: 'shipped' },
       { label: 'Live demo and open-source code (MIT) on GitHub', kind: 'shipped' },
     ],
     links: [
