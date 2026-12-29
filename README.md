@@ -23,7 +23,7 @@ npm run preview    # serve dist/ at http://localhost:4173
 
 ### Role lens
 
-The lens bar (All / Product / Analytics / Consulting / AI & FDE) reorders projects, highlights skills and certificates, and switches which resume the hero button downloads. The choice is saved in the URL, so you can send a recruiter a pre-filtered link:
+The lens bar (All / Product / Analytics / Consulting / AI & FDE) reorders projects, highlights skills and certificates, and switches which resume the hero button downloads. The choice is saved in the URL, so you can share a pre-filtered link:
 
 - `https://<your-site>/?lens=product`
 - `https://<your-site>/?lens=analytics`
