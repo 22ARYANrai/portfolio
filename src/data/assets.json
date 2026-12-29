@@ -768,6 +768,16 @@
         }
       ],
       "thumb": "assets/work/adpulse/thumb.webp"
+    },
+    "jetson-agent": {
+      "slides": [
+        {
+          "src": "assets/work/jetson/workflow.svg",
+          "w": 1200,
+          "h": 720
+        }
+      ],
+      "thumb": "assets/work/jetson/workflow.svg"
     }
   },
   "certs": {
