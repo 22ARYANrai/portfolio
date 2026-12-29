@@ -31,7 +31,7 @@ export const impact = [
   { value: '3,000+', label: 'attendees, 40+ person team', context: 'Utkal Samaj, BITS Hyderabad' },
 ]
 
-export const about = `I build AI products that real people use. At Kuku, I work on Kuku AI Coach, an AI spoken-English tutor for Hindi speakers with ${play.coach.downloads} downloads on Google Play. My week moves between prompt design and LLM evals, voice-call latency, billing flows and the retention funnel. I studied Mechanical Engineering with a minor in Finance at BITS Pilani, did applied-AI research on image restoration, and trained as a PM through NextLeap's fellowship. That mix shapes how I work: break the problem down, check it against data, ship, then measure. I'm open to roles in AI product, analytics, strategy and forward-deployed engineering.`
+export const about = `I build AI products that real people use. At Kuku, I work on Kuku AI Coach, an AI spoken-English tutor for Hindi speakers with ${play.coach.downloads} downloads on Google Play. My week moves between prompt design and LLM evals, voice-call latency, billing flows and the retention funnel. I studied Mechanical Engineering with a minor in Finance at BITS Pilani, did applied-AI research on image restoration, and trained as a PM through NextLeap's fellowship. That mix shapes how I work: break the problem down, check it against data, ship, then measure.`
 
 /* ------------------------------------------------------------------ */
 /* Projects                                                            */
@@ -174,6 +174,36 @@ export const projects: Project[] = [
     source: 'AdPulse README and repository.',
   },
   {
+    slug: 'jetson-agent',
+    title: 'AI product agent for NVIDIA Jetson',
+    context: 'Personal build · Code on GitHub',
+    period: 'Dec 2026',
+    tier: 'case',
+    tracks: ['ai', 'product'],
+    oneLiner: 'An AI agent that answers NVIDIA Jetson hardware questions from 20 datasheets, cites the file and page for every value, and says so when the answer isn’t there.',
+    problem:
+      'Picking edge AI hardware means comparing numbers that look alike but aren’t. One datasheet quotes sparse INT8 TOPS, another dense, and many don’t say. A general chatbot will happily rank them anyway.',
+    role: 'Personal project: catalog design, extraction pipeline, agent rules, evaluation questions and documentation.',
+    approach: [
+      'Turned 20 datasheet PDFs into one structured catalog with a deterministic Python pipeline and no AI in the extraction step, so the same PDFs always give the same result.',
+      'Kept every value traceable to its source file, with a page number for everything printed in a datasheet.',
+      'Flagged missing, unclear or conflicting specs automatically, and kept "not stated" blank instead of guessing.',
+      'Separated numbers that look comparable but aren’t, such as AI performance measured on different bases.',
+      'Limited the agent to the catalog: it compares only like with like, cites its source and refuses when the datasheets don’t say.',
+      'Tested it on 8 realistic questions, wrote down what it got wrong and fixed the prompt.',
+    ],
+    tools: ['Python', 'pdfplumber', 'Prompt engineering', 'LLM evaluation', 'Excel'],
+    outcomes: [
+      { value: '20', label: 'datasheets covering modules, developer kits and partner systems', kind: 'shipped' },
+      { value: '533', label: 'values, each traceable to its source', kind: 'shipped' },
+      { value: '76', label: 'automatic quality flags for missing, unclear or conflicting specs', kind: 'shipped' },
+    ],
+    links: [{ label: 'Code on GitHub', href: 'https://github.com/22ARYANrai/jetson-product-agent' }],
+    evidenceKey: 'jetson-agent',
+    evidenceNote: 'Independent project, not affiliated with or endorsed by NVIDIA.',
+    source: 'jetson-product-agent README and repository.',
+  },
+  {
     slug: 'hinge',
     title: 'Hinge: from chat to a confirmed date',
     context: 'Product case study · NextLeap PM Fellowship',
@@ -260,7 +290,7 @@ export const projects: Project[] = [
   {
     slug: 'coinswitch',
     title: 'FoodSwift: solving the order drop',
-    context: 'CoinSwitch APM hiring assignment',
+    context: 'Product case study · CoinSwitch',
     period: 'Dec 2025 – Jan 2026',
     tier: 'case',
     tracks: ['analytics', 'product'],
