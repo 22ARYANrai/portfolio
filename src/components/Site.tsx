@@ -1443,10 +1443,10 @@ export function Contact() {
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_25rem]">
         <div>
         <h2 id="contact-title" className="display max-w-4xl text-[2.8rem] leading-[0.95] sm:text-7xl">
-          Hiring for product, AI or data roles? <span className="serif-i text-acc">Let&rsquo;s talk.</span>
+          Building something with AI? <span className="serif-i text-acc">Let&rsquo;s talk.</span>
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-          I&rsquo;m open to new roles in AI product, product management, analytics and forward-deployed engineering, and always happy to chat about building with AI. My inbox is open.
+          Always happy to chat about AI products, voice AI, evals and analytics. My inbox is open.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Pill href={`mailto:${profile.email}`} solid>
@@ -1483,7 +1483,7 @@ export function Contact() {
 /* Decorative chat thread beside the contact CTA (laptop+). Plays once in view, then loops. */
 const CHAT: { me?: boolean; text: string; mail?: boolean }[] = [
   { text: 'Hey Aryan 👋 just went through your portfolio.' },
-  { text: 'Open to chatting about a role on our team?' },
+  { text: 'Got a minute to talk through an AI idea?' },
   { me: true, text: 'Always! Product, AI or data. Let’s talk.' },
   { me: true, mail: true, text: profile.email },
 ]
@@ -1514,7 +1514,7 @@ function ContactChat() {
           </defs>
           <text className="num" fontSize="8.4" fontWeight="700" fill="currentColor">
             <textPath href="#chatring" textLength="236" lengthAdjust="spacing">
-              OPEN TO ROLES · HAPPY TO CHAT ·
+              HAPPY TO CHAT · LET&rsquo;S BUILD ·
             </textPath>
           </text>
         </svg>
