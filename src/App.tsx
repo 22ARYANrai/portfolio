@@ -1,5 +1,6 @@
 import { CaseStudy } from './components/CaseStudy'
 import { Playground } from './components/V2'
+import { Fun, FunSection } from './components/Fun'
 import { Mascot } from './components/Mascot'
 import { Bands, Contact, Credentials, Experience, Hero, HowIWork, Nav, NowBuilding, Projects, Recommendations, ScrollProgress, Skills, StackBand } from './components/Site'
 import { useCaseRoute, useTheme } from './lib/hooks'
@@ -18,6 +19,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Bands />
+        <FunSection />
         <NowBuilding />
         <StackBand />
         <Experience />
@@ -31,6 +33,7 @@ export default function App() {
       <Contact />
       <CaseStudy slug={slug} onClose={close} />
       <Mascot />
+      <Fun />
     </>
   )
 }
