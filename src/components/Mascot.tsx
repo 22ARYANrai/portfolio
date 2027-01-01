@@ -16,7 +16,7 @@ const LINES: Record<string, string> = {
   contact: 'Let’s talk!',
 }
 
-const SKIN = '#c98b66'
+const SKIN = '#dca884'
 function FaceArt({ id, eyes }: { id: string; eyes?: Ref<SVGGElement> }) {
   return (
     <>

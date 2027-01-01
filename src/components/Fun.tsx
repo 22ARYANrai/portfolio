@@ -108,6 +108,13 @@ const QA: { q: string; a: string; acts?: Act[] }[] = [
   },
 ]
 
+// browsers don't label voices by gender, so match known male names: Indian English first, then any English
+const MALE = /\b(rishi|prabhat|ravi|aarav|kunal|daniel|alex|aaron|arthur|david|mark|guy|ryan|george|james|male)\b/i
+const maleVoice = () => {
+  const en = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang) && MALE.test(v.name))
+  return en.find((v) => /^en[-_]IN/i.test(v.lang)) ?? en[0]
+}
+
 function Twin({ leave }: { leave: () => void }) {
   const [asked, setAsked] = useState<number[]>([])
   const [n, setN] = useState(0) // characters of the newest answer shown so far
@@ -123,6 +130,7 @@ function Twin({ leave }: { leave: () => void }) {
     const t = setInterval(() => setN((x) => (x >= text.length ? (clearInterval(t), x) : x + 2)), 28)
     return () => clearInterval(t)
   }, [text])
+  useEffect(() => void window.speechSynthesis?.getVoices(), []) // voices load late: ask early
   useEffect(() => {
     end.current?.scrollIntoView({ block: 'end' })
   }, [asked, talking])
@@ -131,7 +139,10 @@ function Twin({ leave }: { leave: () => void }) {
     if (!('speechSynthesis' in window)) return
     speechSynthesis.cancel()
     const u = new SpeechSynthesisUtterance(t)
-    u.lang = 'en-IN'
+    const v = maleVoice()
+    u.lang = v?.lang ?? 'en-IN'
+    if (v) u.voice = v
+    else u.pitch = 0.6 // no known male voice on this device: deepen the default one
     speechSynthesis.speak(u)
   }
   const ask = (i: number) => {
@@ -191,7 +202,6 @@ function Twin({ leave }: { leave: () => void }) {
       </div>
       <div className="flex max-h-[38%] flex-wrap gap-2 overflow-y-auto border-t-[3px] border-ink p-3">
         {QA.map((x, i) => !asked.includes(i) && <button key={i} type="button" className="fun-q" onClick={() => ask(i)}>{x.q}</button>)}
-        <a href="#play" className="fun-q bg-[var(--acid)]! text-black!">🎮 Play my profile</a>
       </div>
     </div>
   )
