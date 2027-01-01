@@ -325,7 +325,7 @@ export function Hero() {
             <source srcSet={`${asset('assets/img/aryan-rai-480.webp')} 480w, ${asset('assets/img/aryan-rai.webp')} 960w`} sizes="(min-width: 1024px) 320px, 70vw" type="image/webp" />
             <img
               src={asset('assets/img/aryan-rai.jpg')}
-              alt="Portrait of Aryan Rai in a navy suit and blue-framed glasses"
+              alt="Portrait of Aryan Rai in a maroon polo and black glasses"
               width={960}
               height={960}
               fetchPriority="high"
